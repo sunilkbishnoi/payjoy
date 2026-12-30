@@ -92,7 +92,7 @@ const CardManager = () => {
             {mockCards.map((card) => (
               <div 
                 key={card.id}
-                onClick={() => setSelectedCard(card)}
+                onClick={() => { setShowCardDetails(false); setSelectedCard(card); }}
                 className={cn(
                   "payment-card cursor-pointer transition-all duration-300 ease-apple p-5",
                   "border border-white/20 bg-gradient-to-br text-white",
@@ -162,7 +162,7 @@ const CardManager = () => {
                     <div>
                       <p className="text-sm text-muted-foreground mb-1">Card Number</p>
                       <p className="font-medium">
-                        {showCardDetails ? '4289 5678 9012 4289' : selectedCard.number}
+                        {showCardDetails ? `0000 0000 0000 ${selectedCard.number.slice(-4)}` : selectedCard.number}
                       </p>
                     </div>
                     <div>
@@ -247,7 +247,7 @@ const CardManager = () => {
                           </div>
                         </div>
                         <div className={transaction.amount > 0 ? "text-green-600 font-medium" : "font-medium"}>
-                          {transaction.amount > 0 ? '+' : ''}₹{Math.abs(transaction.amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                          {transaction.amount > 0 ? '+' : transaction.amount < 0 ? '−' : ''}₹{Math.abs(transaction.amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </div>
                       </div>
                     ))}
